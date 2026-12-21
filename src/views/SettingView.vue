@@ -127,7 +127,7 @@ function resetUrl(): void {
           autocomplete="url"
         />
         <p class="field-help">
-          Contoh: http://127.0.0.1:8000 — endpoint /api akan ditambahkan otomatis.
+          Bisa isi alamat server atau alamat yang diakhiri /api; endpoint tidak akan terduplikasi.
         </p>
 
         <div class="settings-actions">

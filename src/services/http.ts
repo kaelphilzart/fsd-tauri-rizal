@@ -1,3 +1,5 @@
+import { isTauri } from "@tauri-apps/api/core";
+import { fetch as tauriFetch } from "@tauri-apps/plugin-http";
 import type { ApiError } from "../types";
 import { storage } from "./storage";
 
@@ -17,7 +19,10 @@ interface RequestOptions extends Omit<RequestInit, "headers"> {
 export async function httpRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { auth = true, baseUrlOverride, headers = {}, ...rest } = options;
   const baseUrl = (baseUrlOverride ?? storage.getBaseUrl()).replace(/\/+$/, "");
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  let normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  if (baseUrl.endsWith("/api") && (normalizedPath === "/api" || normalizedPath.startsWith("/api/"))) {
+    normalizedPath = normalizedPath.slice(4) || "/";
+  }
 
   const mergedHeaders: Record<string, string> = {
     Accept: "application/json",
@@ -32,7 +37,8 @@ export async function httpRequest<T>(path: string, options: RequestOptions = {})
     }
   }
 
-  const response = await fetch(`${baseUrl}${normalizedPath}`, {
+  const request = isTauri() ? tauriFetch : globalThis.fetch;
+  const response = await request(`${baseUrl}${normalizedPath}`, {
     ...rest,
     headers: mergedHeaders,
   });

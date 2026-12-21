@@ -28,3 +28,8 @@ npm run build
 
 The API base URL defaults to `http://127.0.0.1:8000` and can be changed or
 tested in Settings. It is stored locally in the app.
+
+To set the default API base URL in a production build, provide `VITE_API_URL`
+when building (for example, `VITE_API_URL=http://178.248.73.67/api npm run tauri build`).
+The value may be the server origin or end in `/api`. The Settings page can
+override this default on each installed device.

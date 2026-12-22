@@ -15,7 +15,7 @@ const {
   lastUpdatedAt,
   fetchOnce,
   startPolling,
-} = useMetrics({ limit: 30 });
+} = useMetrics({ limit: 50 });
 
 const cpuUsage = computed(() =>
   Math.min(Math.max(Number(latest.value?.cpu_usage_pct) || 0, 0), 100),
@@ -123,7 +123,7 @@ onMounted(() => startPolling());
 
     <MetricsHistoryTable :rows="rows" />
     <p v-if="lastUpdatedAt" class="field-help" style="text-align: right; margin-top: 10px">
-      Data diperbarui {{ formatFullWib(lastUpdatedAt) }} &middot; polling setiap 5 detik
+      Data diperbarui {{ formatFullWib(lastUpdatedAt) }} &middot; polling setiap 1 menit
     </p>
   </section>
 </template>

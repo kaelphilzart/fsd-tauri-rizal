@@ -31,12 +31,20 @@ const props = defineProps<{
     metrics: MetricRow[];
 }>();
 
+const chronologicalMetrics = computed(() =>
+    [...props.metrics].sort((a, b) => {
+        const timeDiff =
+            new Date(a.collected_at).getTime() - new Date(b.collected_at).getTime();
+        return timeDiff !== 0 ? timeDiff : a.id - b.id;
+    }),
+);
+
 const chartData = computed(() => ({
-    labels: props.metrics.map((m) => formatChartTime(m.collected_at)),
+    labels: chronologicalMetrics.value.map((m) => formatChartTime(m.collected_at)),
     datasets: [
         {
             label: 'CPU (%)',
-            data: props.metrics.map((m) => Number(m.cpu_usage_pct)),
+            data: chronologicalMetrics.value.map((m) => Number(m.cpu_usage_pct)),
             borderColor: '#3b82f6',
             backgroundColor: 'rgba(59, 130, 246, 0.12)',
             tension: 0.35,
@@ -44,7 +52,7 @@ const chartData = computed(() => ({
         },
         {
             label: 'RAM (%)',
-            data: props.metrics.map((m) => Number(m.ram_used_pct)),
+            data: chronologicalMetrics.value.map((m) => Number(m.ram_used_pct)),
             borderColor: '#10b981',
             backgroundColor: 'rgba(16, 185, 129, 0.12)',
             tension: 0.35,
@@ -79,7 +87,7 @@ const chartOptions: ChartOptions<'line'> = {
     <article class="panel-card">
         <div class="panel-heading">
             <div>
-                <h2>CPU & memory activity</h2>
+                <h2>Histori CPU & RAM (%)</h2>
                 <p>Penggunaan resource dari waktu ke waktu</p>
             </div>
             <span class="metric-label">{{ metrics.length }} readings</span>

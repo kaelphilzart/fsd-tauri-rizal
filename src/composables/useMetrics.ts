@@ -73,7 +73,7 @@ function applyFilters(rows: MetricRow[], filters: MetricFilters): MetricRow[] {
   return result;
 }
 
-export function useMetrics(initialFilters: MetricFilters = { limit: 30 }) {
+export function useMetrics(initialFilters: MetricFilters = { limit: 50 }) {
   const rawRows = ref<MetricRow[]>([]);
   const filters = ref<MetricFilters>({ ...initialFilters });
   const refreshing = ref(false);
@@ -142,7 +142,7 @@ export function useMetrics(initialFilters: MetricFilters = { limit: 30 }) {
     }
   }
 
-  function startPolling(intervalMs = 5000): void {
+  function startPolling(intervalMs = 60000): void {
     stopPolling();
     void fetchOnce();
     timerId = setInterval(() => {
